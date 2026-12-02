@@ -1,0 +1,18 @@
+==================================================
+CONFIGURATION & API KEYS (fsosiety mod by mr.larper)
+==================================================
+
+1. API KEYS (api_keys.json)
+Fill in your keys in api_keys.json in the root folder:
+- virustotal : https://www.virustotal.com/
+- abstract   : https://www.abstractapi.com/ (Email Validation)
+- abuseipdb  : https://www.abuseipdb.com/
+- urlscan    : https://urlscan.io/
+- numverify  : https://numverify.com/
+
+2. ENVIRONMENT VARIABLES (OPTIONAL)
+- HIBP_API_KEY : Have I Been Pwned v3 API key for "Creds & Breaches"
+
+3. OPTIONAL DEPENDENCIES
+- scapy       : needed for "Traffic Analysis" packet sniffing
+- aircrack-ng / hashcat : needed for "Brute WiFi" WPA capture cracking
