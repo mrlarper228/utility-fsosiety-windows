@@ -21,10 +21,13 @@ def tool_virustotal(target, results):
     if t.startswith('http'):
         url_id = base64.urlsafe_b64encode(t.encode()).decode().rstrip('=')
         endpoint = f'https://www.virustotal.com/api/v3/urls/{url_id}'
+        gui_url = f'https://www.virustotal.com/gui/url/{url_id}'
     elif '.' in t and (not t.replace('.', '').isdigit()):
         endpoint = f'https://www.virustotal.com/api/v3/domains/{t}'
+        gui_url = f'https://www.virustotal.com/gui/domain/{t}'
     else:
         endpoint = f'https://www.virustotal.com/api/v3/ip_addresses/{t}'
+        gui_url = f'https://www.virustotal.com/gui/ip-address/{t}'
     req = urllib.request.Request(endpoint, headers={'x-apikey': key})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -34,5 +37,6 @@ def tool_virustotal(target, results):
             stats = attrs.get('last_analysis_stats', {})
             for (k, v) in stats.items():
                 results.append(f'  {k}: {v}')
+            results.append(f'[+] Отчёт VirusTotal: {gui_url}')
     except Exception as e:
         results.append(f'# ошибка: {e}')

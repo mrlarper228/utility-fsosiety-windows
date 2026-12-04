@@ -17,6 +17,7 @@ def tool_rdap_domain(target, results):
     try:
         with urllib.request.urlopen(f'https://rdap.org/domain/{urllib.parse.quote(domain)}', timeout=10) as r:
             data = json.loads(r.read().decode('utf-8', errors='replace'))
+        results.append(f'[+] Ссылка RDAP: https://rdap.org/domain/{urllib.parse.quote(domain)}')
         if data.get('handle'):
             results.append(f"# handle: {data.get('handle')}")
         for ev in data.get('events', []):

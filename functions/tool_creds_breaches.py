@@ -37,3 +37,5 @@ def tool_creds_breaches(target, results):
         results.append('# HIBP_API_KEY не задан — запрос к HIBP пропущен')
     grav = hashlib.md5(email.lower().encode('utf-8')).hexdigest()
     results.append(f'# Gravatar MD5 хэш: {grav}')
+
+    results.append(f'  Gravatar URL: https://www.gravatar.com/{grav}')

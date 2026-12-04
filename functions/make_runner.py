@@ -19,7 +19,7 @@ from functions.tool_traffic_analysis import tool_traffic_analysis
 def make_runner(tool_name):
 
     def runner(results):
-        prompts = {'Network Scan': ('Целевая подсеть/IP (например, 192.168.1.0/24):', 'network_scan'), 'Stress Testing': ('Целевой URL или хост:', 'stress'), 'Netcat / Socat': ('хост:порт (например, example.com:80):', 'netcat'), 'TCP Latency Probe': ('Хост или хост:порт:', 'tcp_latency'), 'Traceroute': ('Хост или домен:', 'traceroute'), 'DNSSEC Check': ('Домен:', 'dnssec'), 'TLS Certificate Inspector': ('Хост или хост:порт:', 'tls_inspector'), 'DNS Record Lookup': ('Домен:', 'dns_records'), 'HTTP Reachability': ('URL сайта или домен:', 'http_reachability'), 'TCP Port Check': ('Хост:порт:', 'tcp_port_check'), 'Sherlock Username Search': ('Ник для поиска по соцсетям:', 'sherlock'), 'Domain / DNS / Web Infra': ('Домен:', 'domain'), 'People / Username / Social': ('Ник:', 'people'), 'Discord Lookup by ID': ('Discord User ID (17–20 цифр):', 'discord_lookup'), 'Creds & Breaches': ('Email адрес:', 'creds'), 'VirusTotal': ('URL / IP / домен:', 'virustotal'), 'Abstract Email': ('Email:', 'abstract'), 'AbuseIPDB': ('IP адрес:', 'abuseipdb'), 'URLScan': ('URL:', 'urlscan'), 'HTTP Security Headers': ('URL сайта или домен:', 'http_headers'), 'RDAP Domain Lookup': ('Домен:', 'rdap'), 'SPF / DMARC Audit': ('Домен:', 'spf_dmarc'), 'NumVerify': ('Номер телефона:', 'numverify'), 'Certificate Transparency': ('Домен:', 'certificate_transparency')}
+        prompts = {'Network Scan': ('Целевая подсеть/IP (например, 192.168.1.0/24):', 'network_scan'), 'Nmap Audit': ('Цель и флаги (напр. 127.0.0.1 --confirm):', 'nmap_audit'), 'Stress Testing': ('Целевой URL или хост:', 'stress'), 'Netcat / Socat': ('хост:порт (например, example.com:80):', 'netcat'), 'TCP Latency Probe': ('Хост или хост:порт:', 'tcp_latency'), 'Traceroute': ('Хост или домен:', 'traceroute'), 'DNSSEC Check': ('Домен:', 'dnssec'), 'TLS Certificate Inspector': ('Хост или хост:порт:', 'tls_inspector'), 'DNS Record Lookup': ('Домен:', 'dns_records'), 'HTTP Reachability': ('URL сайта или домен:', 'http_reachability'), 'TCP Port Check': ('Хост:порт:', 'tcp_port_check'), 'Sherlock Username Search': ('Ник для поиска по соцсетям:', 'sherlock'), 'Domain / DNS / Web Infra': ('Домен:', 'domain'), 'People / Username / Social': ('Ник:', 'people'), 'Discord Lookup by ID': ('Discord User ID (17–20 цифр):', 'discord_lookup'), 'Creds & Breaches': ('Email адрес:', 'creds'), 'VirusTotal': ('URL / IP / домен:', 'virustotal'), 'Abstract Email': ('Email:', 'abstract'), 'AbuseIPDB': ('IP адрес:', 'abuseipdb'), 'URLScan': ('URL:', 'urlscan'), 'HTTP Security Headers': ('URL сайта или домен:', 'http_headers'), 'RDAP Domain Lookup': ('Домен:', 'rdap'), 'SPF / DMARC Audit': ('Домен:', 'spf_dmarc'), 'NumVerify': ('Номер телефона:', 'numverify'), 'Certificate Transparency': ('Домен:', 'certificate_transparency')}
         if tool_name in prompts:
             (p, k) = prompts[tool_name]
             rt.state['input_prompt'] = p
@@ -55,7 +55,7 @@ def make_runner(tool_name):
             return
         if tool_name == 'DDoS Attack':
             rt.state['multi_input'] = True
-            rt.state['input_fields'] = [('Целевой URL/IP:', ''), ('Порт (напр. 80, 443, 8080):', '80')]
+            rt.state['input_fields'] = [('Целевой URL/IP:', ''), ('Порт (напр. 80, 443, 8080):', '80'), (f'Потоки ({rt.MIN_THREADS}..{rt.MAX_THREADS}):', str(rt.threads))]
             rt.state['input_field_idx'] = 0
             rt.state['_pending'] = ('ddos', results)
             return

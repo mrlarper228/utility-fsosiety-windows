@@ -24,6 +24,7 @@ from functions.tool_http_reachability import tool_http_reachability
 from functions.tool_http_security_headers import tool_http_security_headers
 from functions.tool_netcat_socat import tool_netcat_socat
 from functions.tool_network_scan import tool_network_scan
+from functions.tool_nmap_audit import tool_nmap_audit
 from functions.tool_numverify import tool_numverify
 from functions.tool_people_username import tool_people_username
 from functions.tool_rdap_domain import tool_rdap_domain
@@ -39,6 +40,6 @@ from functions.tool_virustotal import tool_virustotal
 from functions.tool_vuln_scanners import tool_vuln_scanners
 
 def dispatch_pending(kind, value, results):
-    mapping = {'network_scan': tool_network_scan, 'stress': tool_stress_testing, 'netcat': tool_netcat_socat, 'brute_wifi': tool_brute_wifi, 'vuln': tool_vuln_scanners, 'ddos': tool_ddos, 'tcp_latency': tool_tcp_latency, 'traceroute': tool_traceroute, 'certificate_transparency': tool_certificate_transparency, 'dnssec': tool_dnssec_check, 'tls_inspector': tool_tls_certificate_inspector, 'dns_records': tool_dns_record_lookup, 'http_reachability': tool_http_reachability, 'tcp_port_check': tool_tcp_port_check, 'http_headers': tool_http_security_headers, 'rdap': tool_rdap_domain, 'spf_dmarc': tool_spf_dmarc_audit, 'domain': tool_domain_dns, 'sherlock': tool_sherlock, 'people': tool_people_username, 'discord_lookup': tool_discord_lookup_by_id, 'creds': tool_creds_breaches, 'virustotal': tool_virustotal, 'abstract': tool_abstract_email, 'abuseipdb': tool_abuseipdb, 'urlscan': tool_urlscan, 'numverify': tool_numverify}
+    mapping = {'network_scan': tool_network_scan, 'nmap_audit': tool_nmap_audit, 'stress': tool_stress_testing, 'netcat': tool_netcat_socat, 'brute_wifi': tool_brute_wifi, 'vuln': tool_vuln_scanners, 'ddos': tool_ddos, 'tcp_latency': tool_tcp_latency, 'traceroute': tool_traceroute, 'certificate_transparency': tool_certificate_transparency, 'dnssec': tool_dnssec_check, 'tls_inspector': tool_tls_certificate_inspector, 'dns_records': tool_dns_record_lookup, 'http_reachability': tool_http_reachability, 'tcp_port_check': tool_tcp_port_check, 'http_headers': tool_http_security_headers, 'rdap': tool_rdap_domain, 'spf_dmarc': tool_spf_dmarc_audit, 'domain': tool_domain_dns, 'sherlock': tool_sherlock, 'people': tool_people_username, 'discord_lookup': tool_discord_lookup_by_id, 'creds': tool_creds_breaches, 'virustotal': tool_virustotal, 'abstract': tool_abstract_email, 'abuseipdb': tool_abuseipdb, 'urlscan': tool_urlscan, 'numverify': tool_numverify}
     if kind in mapping:
         mapping[kind](value, results)

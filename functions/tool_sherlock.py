@@ -22,7 +22,7 @@ def tool_sherlock(target, results):
             proc = subprocess.run(['sherlock', user, '--print-found', '--timeout', '6'], capture_output=True, text=True, timeout=60)
             for line in proc.stdout.splitlines():
                 if line.strip():
-                    results.append(line.strip()[:120])
+                    results.append(line.strip())
             return
         except Exception as exc:
             results.append(f'# Ошибка CLI, резервный режим ({exc})')

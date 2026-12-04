@@ -13,7 +13,7 @@ UI_TEXT = {
         "credits": "Credits",
         "back": "ESC: back",
         "hint": "UP/DOWN: select   LEFT/RIGHT: change   ENTER: open",
-        "hud_hint": "[UP/DOWN] move   [TAB] switch panel   [ENTER] select   [F] settings   [ESC] quit",
+        "hud_hint": "[UP/DOWN] move   [TAB] panel   [ENTER] select   [A] aliases   [F] settings   [ESC] quit",
         "network": "NETWORK",
         "osint": "OSINT",
         "utilities": "[ U ] UTILITIES  (encode/decode, hashes, password strength, ...)",
@@ -33,7 +33,7 @@ UI_TEXT = {
         "credits": "Авторы",
         "back": "ESC: назад",
         "hint": "ВВЕРХ/ВНИЗ: выбор   ВЛЕВО/ВПРАВО: изменить   ENTER: открыть",
-        "hud_hint": "[ВВЕРХ/ВНИЗ] выбор   [TAB] панель   [ENTER] запуск   [F] настройки   [ESC] выход",
+        "hud_hint": "[ВВЕРХ/ВНИЗ] выбор   [TAB] панель   [ENTER] запуск   [A] алиасы   [F] настройки   [ESC] выход",
         "network": "СЕТЬ",
         "osint": "OSINT / ШЕРЛОК",
         "utilities": "[ U ] УТИЛИТЫ  (кодирование, хэши, проверка пароля, ...)",
@@ -53,7 +53,7 @@ UI_TEXT = {
         "credits": "Автори",
         "back": "ESC: назад",
         "hint": "ВГОРУ/ВНИЗ: вибір   ВЛІВО/ВПРАВО: змінити   ENTER: відкрити",
-        "hud_hint": "[ВГОРУ/ВНИЗ] вибір   [TAB] панель   [ENTER] запуск   [F] налаштування   [ESC] вихід",
+        "hud_hint": "[ВГОРУ/ВНИЗ] вибір   [TAB] панель   [ENTER] запуск   [A] аліаси   [F] налаштування   [ESC] вихід",
         "network": "МЕРЕЖА",
         "osint": "OSINT / ШЕРЛОК",
         "utilities": "[ U ] УТИЛІТИ  (кодування, хеші, перевірка пароля, ...)",
@@ -69,6 +69,7 @@ UI_TEXT = {
 }
 
 TOOLS_I18N = {
+    "Nmap Audit": {"English": ("Nmap Audit", "authorized Nmap host & port audit"), "Русский": ("Nmap Аудит", "разрешённый аудит портов и сервисов Nmap"), "Українська": ("Nmap Аудит", "дозволений аудит портів і сервисов Nmap"), "Español": ("Auditoría Nmap", "auditoría autorizada de puertos con Nmap")},
     "Network Scan": {"English": ("Network Scan", "scan subnet hosts"), "Русский": ("Скан сети", "поиск активных хостов в подсети"), "Українська": ("Скан мережі", "пошук активних хостів у підмережі")},
     "Device Discovery": {"English": ("Device Discovery", "ARP / mDNS / SSDP sweep"), "Русский": ("Поиск устройств", "сканирование ARP / mDNS / SSDP"), "Українська": ("Пошук пристроїв", "сканування ARP / mDNS / SSDP")},
     "Traffic Analysis": {"English": ("Traffic Analysis", "sniff & parse packets"), "Русский": ("Анализ трафика", "перехват и разбор пакетов"), "Українська": ("Аналіз трафіку", "перехоплення та розбір пакетів")},
@@ -110,7 +111,7 @@ for _k, _v in {
     "credits": "Créditos",
     "back": "ESC: volver",
     "hint": "ARRIBA/ABAJO: elegir   IZQ/DER: cambiar   ENTER: abrir",
-    "hud_hint": "[ARRIBA/ABAJO] mover   [TAB] panel   [ENTER] ejecutar   [F] ajustes   [ESC] salir",
+    "hud_hint": "[ARRIBA/ABAJO] mover   [TAB] panel   [ENTER] ejecutar   [A] alias   [F] ajustes   [ESC] salir",
     "network": "RED",
     "osint": "OSINT",
     "utilities": "[ U ] UTILIDADES  (codificar/decodificar, hashes, contraseña, ...)",
