@@ -53,11 +53,11 @@ def make_runner(tool_name):
             rt.state['input_field_idx'] = 0
             rt.state['_pending'] = ('vuln', results)
             return
-        if tool_name == 'DDoS Attack':
+        if tool_name == 'DoS':
             rt.state['multi_input'] = True
-            rt.state['input_fields'] = [('Целевой URL/IP:', ''), ('Порт (напр. 80, 443, 8080):', '80'), (f'Потоки ({rt.MIN_THREADS}..{rt.MAX_THREADS}):', str(rt.threads))]
+            rt.state['input_fields'] = [('Целевой URL/IP:', ''), ('Порт (напр. 80, 443, 8080):', '80'), ('Потоки (50..100000):', str(rt.threads))]
             rt.state['input_field_idx'] = 0
-            rt.state['_pending'] = ('ddos', results)
+            rt.state['_pending'] = ('dos', results)
             return
             return
     return runner

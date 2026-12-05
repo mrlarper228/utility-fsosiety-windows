@@ -82,31 +82,47 @@ def paste_from_clipboard() -> str:
 
 
 def load_history() -> None:
+    rt.state["cmd_history_by_tool"] = {}
+    rt.state["cmd_history"] = []
     if not os.path.isfile(rt.HISTORY_FILE):
-        rt.state["cmd_history"] = []
         return
     try:
         with open(rt.HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-        if isinstance(data, list):
+        if isinstance(data, dict):
+            cleaned_map = {}
+            for k, v in data.items():
+                if isinstance(v, list):
+                    cleaned_map[str(k)] = [str(x) for x in v if str(x).strip()][-MAX_HISTORY:]
+            rt.state["cmd_history_by_tool"] = cleaned_map
+        elif isinstance(data, list):
             rt.state["cmd_history"] = [str(x) for x in data if str(x).strip()][-MAX_HISTORY:]
+            rt.state["cmd_history_by_tool"]["_global"] = list(rt.state["cmd_history"])
     except (OSError, json.JSONDecodeError):
-        rt.state["cmd_history"] = []
+        rt.state["cmd_history_by_tool"] = {}
 
 
 def save_history() -> None:
     try:
         with open(rt.HISTORY_FILE, "w", encoding="utf-8") as f:
-            json.dump(rt.state["cmd_history"][-MAX_HISTORY:], f, ensure_ascii=False, indent=2)
+            json.dump(rt.state.get("cmd_history_by_tool", {}), f, ensure_ascii=False, indent=2)
     except OSError:
         pass
 
 
-def add_history(cmd: str) -> None:
+def _get_scope_history(scope: str = "_global") -> list:
+    by_tool = rt.state.setdefault("cmd_history_by_tool", {})
+    key = scope or "_global"
+    if key not in by_tool:
+        by_tool[key] = []
+    return by_tool[key]
+
+
+def add_history(cmd: str, scope: str = "_global") -> None:
     cleaned = (cmd or "").strip()
     if not cleaned:
         return
-    hist = rt.state["cmd_history"]
+    hist = _get_scope_history(scope)
     if not hist or hist[-1] != cleaned:
         hist.append(cleaned)
         if len(hist) > MAX_HISTORY:
@@ -121,8 +137,8 @@ def reset_history_cursor() -> None:
     rt.state["history_draft"] = ""
 
 
-def navigate_history(direction: int, current_text: str) -> str:
-    hist = rt.state["cmd_history"]
+def navigate_history(direction: int, current_text: str, scope: str = "_global") -> str:
+    hist = _get_scope_history(scope)
     if not hist:
         return current_text
     idx = rt.state["history_idx"]

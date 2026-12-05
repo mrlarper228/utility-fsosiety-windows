@@ -76,9 +76,8 @@ def draw_hud(screen, fonts):
             pygame.draw.rect(screen, rt.RED_BRIGHT if pi == rt.state['panel'] else rt.RED_MAIN, pygame.Rect(track.x, thumb_y, track.width, thumb_h))
 
     uy = rt.HEIGHT - 72
-    draw_button(screen, small, pygame.Rect(20, uy, 610, 32), f"{('>' if rt.state['panel'] == 2 else ' ')} {ui_label('utilities')}", 'open_utils', active=(rt.state['panel'] == 2))
-    draw_button(screen, small, pygame.Rect(644, uy, 170, 32), '[TAB] PANEL', 'switch_panel')
-    draw_button(screen, small, pygame.Rect(828, uy, 192, 32), '[ENTER] RUN', 'run_selected', active=True)
+    btn_w = rt.WIDTH - 40
+    draw_button(screen, f, pygame.Rect(20, uy, btn_w, 32), f"{ui_label('utilities')}", 'open_utils', active=(rt.state['panel'] == 2))
 
     foot = small.render(ui_label('hud_hint'), True, rt.RED_DIM)
     screen.blit(foot, foot.get_rect(center=(rt.WIDTH // 2, rt.HEIGHT - 16)))

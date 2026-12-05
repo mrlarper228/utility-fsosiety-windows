@@ -104,7 +104,7 @@ def draw_tool(screen, fonts, tool_name):
         screen.blit(f.render(f"{ui_label('running')} {disp_name}{dots}", True, rt.RED_MAIN), (20, 60))
         if rt.state['tool_status']:
             screen.blit(small.render(rt.state['tool_status'], True, rt.RED_DIM), (20, 84))
-        if tool_name == 'DDoS Attack':
+        if tool_name == 'DoS':
             for (i, line) in enumerate(rt.state['tool_results'][-6:]):
                 screen.blit(small.render(line, True, rt.RED_BRIGHT), (20, 110 + i * 16))
         draw_button(screen, small, pygame.Rect(20, rt.HEIGHT - 48, 140, 30), f"[{ui_label('back')}]", 'back_hud')

@@ -45,6 +45,12 @@ def _is_ctrl(event) -> bool:
     return bool(event.mod & pygame.KMOD_CTRL)
 
 
+def _history_scope() -> str:
+    if rt.state.get("mode") == "util_run":
+        return f"util:{rt.UTILITIES[rt.state.get('util_sel', 0)][0]}"
+    return rt.state.get("tool") or "_global"
+
+
 def _clean_single_line_paste(text: str) -> str:
     return (text or "").replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
 
@@ -106,17 +112,19 @@ def draw_aliases(screen, fonts):
     draw_arrow_button(screen, pygame.Rect(612, by, 32, 30), "down", "alias_down")
     draw_button(screen, small, pygame.Rect(rt.WIDTH - 164, by, 140, 30), "[ESC] BACK", "back_hud")
 
+    hint_alias = "Алиас = короткое имя для команды/IP/домена (при вводе заменяется автоматически)."
+    screen.blit(small.render(hint_alias, True, rt.RED_DIM), (24, 100))
     if rt.state["alias_msg"]:
-        screen.blit(small.render(rt.state["alias_msg"], True, rt.RED_BRIGHT), (24, 102))
+        screen.blit(small.render(rt.state["alias_msg"], True, rt.RED_BRIGHT), (24, 118))
 
     items = list(rt.state["aliases"].items())
     if not items:
-        screen.blit(f.render("Список алиасов пуст. Нажмите [N] NEW, чтобы создать.", True, rt.RED_MAIN), (24, 140))
+        screen.blit(f.render("Список алиасов пуст. Нажмите [N] NEW, чтобы создать.", True, rt.RED_MAIN), (24, 148))
         draw_toast(screen, small)
         return
 
     rt.state["alias_sel"] = max(0, min(len(items) - 1, rt.state["alias_sel"]))
-    y = 132
+    y = 142
     mpos = pygame.mouse.get_pos()
     for idx, (k, v) in enumerate(items[:14]):
         active = idx == rt.state["alias_sel"]
@@ -130,7 +138,7 @@ def draw_aliases(screen, fonts):
 def _submit_single_value(raw_val: str, results: list):
     trimmed = (raw_val or "").strip()
     if trimmed:
-        add_history(trimmed)
+        add_history(trimmed, scope=_history_scope())
     expanded = resolve_alias(trimmed)
     handled, meta_msg = _handle_meta_command(expanded)
     if handled:
@@ -159,7 +167,7 @@ def _submit_single_value(raw_val: str, results: list):
 def _submit_multi_values(vals: list, results: list):
     joined = " | ".join([v.strip() for v in vals if v.strip()])
     if joined:
-        add_history(joined)
+        add_history(joined, scope=_history_scope())
     resolved_vals = [resolve_alias(v.strip()) for v in vals]
     if rt.state.get("tool"):
         rt.state.setdefault("last_tool_inputs", {})[rt.state["tool"]] = [v.strip() for v in vals]
@@ -226,7 +234,7 @@ def _dispatch_button_action(action_id, payload):
         if already:
             _launch_selected_from_hud()
     elif action_id == "switch_panel":
-        rt.state["panel"] = (rt.state["panel"] + 1) % 3
+        rt.state["panel"] = 0 if rt.state["panel"] == 2 else 2
         rt.state["sel"] = 0
     elif action_id == "open_utils":
         rt.state["panel"] = 2
@@ -325,9 +333,9 @@ def _dispatch_button_action(action_id, payload):
         reset_history_cursor()
         rt.state["mode"] = "util_run"
     elif action_id == "util_hist_prev":
-        rt.state["util_input"] = navigate_history(-1, rt.state["util_input"])
+        rt.state["util_input"] = navigate_history(-1, rt.state["util_input"], scope=_history_scope())
     elif action_id == "util_hist_next":
-        rt.state["util_input"] = navigate_history(1, rt.state["util_input"])
+        rt.state["util_input"] = navigate_history(1, rt.state["util_input"], scope=_history_scope())
     elif action_id == "util_paste":
         rt.state["util_input"] += _clean_single_line_paste(paste_from_clipboard())
     elif action_id == "util_copy":
@@ -336,7 +344,7 @@ def _dispatch_button_action(action_id, payload):
     elif action_id == "util_exec":
         raw_u = rt.state["util_input"]
         if raw_u.strip():
-            add_history(raw_u.strip())
+            add_history(raw_u.strip(), scope=_history_scope())
         resolved_u = resolve_alias(raw_u)
         rt.state["util_output"] = run_util(rt.UTILITIES[rt.state["util_sel"]][0], resolved_u)
         rt.state["util_ran"] = True
@@ -352,16 +360,16 @@ def _dispatch_button_action(action_id, payload):
         if rt.state["multi_input"]:
             idx = rt.state["input_field_idx"]
             lbl, cur_v = rt.state["input_fields"][idx]
-            rt.state["input_fields"][idx] = (lbl, navigate_history(-1, cur_v))
+            rt.state["input_fields"][idx] = (lbl, navigate_history(-1, cur_v, scope=_history_scope()))
         elif rt.state["input_active"]:
-            rt.state["input_value"] = navigate_history(-1, rt.state["input_value"])
+            rt.state["input_value"] = navigate_history(-1, rt.state["input_value"], scope=_history_scope())
     elif action_id == "tool_hist_next":
         if rt.state["multi_input"]:
             idx = rt.state["input_field_idx"]
             lbl, cur_v = rt.state["input_fields"][idx]
-            rt.state["input_fields"][idx] = (lbl, navigate_history(1, cur_v))
+            rt.state["input_fields"][idx] = (lbl, navigate_history(1, cur_v, scope=_history_scope()))
         elif rt.state["input_active"]:
-            rt.state["input_value"] = navigate_history(1, rt.state["input_value"])
+            rt.state["input_value"] = navigate_history(1, rt.state["input_value"], scope=_history_scope())
     elif action_id == "tool_paste":
         pasted = _clean_single_line_paste(paste_from_clipboard())
         if rt.state["multi_input"]:
@@ -468,9 +476,15 @@ def run_fsosiety_app():
                         rt.state['mode'] = 'utils_menu'
                     elif event.key in (pygame.K_ESCAPE, pygame.K_q):
                         running = False
+                    elif event.key == pygame.K_LEFT:
+                        rt.state['panel'] = 0
+                        rt.state['sel'] = min(rt.state['sel'], len(rt.NETWORK_TOOLS) - 1)
+                    elif event.key == pygame.K_RIGHT:
+                        rt.state['panel'] = 1
+                        rt.state['sel'] = min(rt.state['sel'], len(rt.OSINT_TOOLS) - 1)
                     elif event.key == pygame.K_TAB:
-                        rt.state['panel'] = (rt.state['panel'] + 1) % 3
-                        rt.state['sel'] = 0
+                        rt.state['panel'] = 2
+                        rt.state['mode'] = 'utils_menu'
                     elif event.key == pygame.K_UP and rt.state['panel'] in (0, 1):
                         rt.state['sel'] = max(0, rt.state['sel'] - 1)
                     elif event.key == pygame.K_DOWN and rt.state['panel'] in (0, 1):

@@ -18,9 +18,9 @@ RED_MAIN = (255, 0, 51)
 RED_DIM = (90, 0, 20)
 WHITE = (255, 255, 255)
 
-MIN_THREADS = 1
-MAX_THREADS = 250
-threads = 50
+MIN_THREADS = 50
+MAX_THREADS = 50000
+threads = 50000
 
 
 def set_threads(value) -> int:
@@ -100,7 +100,7 @@ NETWORK_TOOLS = [
     ("TCP Latency Probe", "single-connection response timing"),
     ("Traceroute", "trace the route to a host"),
     ("Gateway Discovery", "show the system default gateway"),
-    ("DDoS Attack", "TCP connection load generator"),
+    ("DoS", "TCP connection load generator"),
     ("Public IP Lookup", "public egress IP and ASN metadata"),
     ("DNS Record Lookup", "resolve A, AAAA, MX, NS and TXT records"),
     ("HTTP Reachability", "check HTTP status, redirects and response time"),
@@ -171,6 +171,7 @@ state = {
     "panel_scroll": [0, 0],
     "dos_threads": threads,
     "cmd_history": [],
+    "cmd_history_by_tool": {},
     "history_idx": -1,
     "history_draft": "",
     "aliases": {},
